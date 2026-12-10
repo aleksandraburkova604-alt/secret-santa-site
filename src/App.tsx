@@ -36,7 +36,7 @@ export default function App(){
 
  useEffect(()=>{ if(code) loadRoom(code) },[])
  async function loadRoom(c:string){
-  if(!db){setError('Сначала подключите Supabase: заполните .env.local по инструкции.');return}
+  if(!db){setError('Сайт ещё не подключён к базе: в настройках Netlify нужно указать VITE_SUPABASE_PUBLISHABLE_KEY.');return}
   setBusy(true);setError('')
   const {data,error}=await db.rpc('get_room',{p_invite_code:c})
   if(error||!data){setError(error?.message||'Комната не найдена. Проверьте ссылку.');setBusy(false);return}
@@ -53,7 +53,7 @@ export default function App(){
   if(!error&&data?.items)setWishlist(data.items)
  }
  async function createRoom(){
-  if(!db){setError('Для запуска сайта подключите Supabase. См. README.');return}
+  if(!db){setError('Сайт ещё не подключён к базе: в настройках Netlify нужно указать VITE_SUPABASE_PUBLISHABLE_KEY.');return}
   if(!roomName.trim()||!hostName.trim()||Number(budget)<=0){setError('Заполните название, своё имя и корректный бюджет.');return}
   setBusy(true);setError('')
   const hostToken=makeToken()
